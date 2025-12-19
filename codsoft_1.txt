@@ -1,0 +1,33 @@
+#include <iostream>
+#include <cstdlib>   // for rand(), srand()
+#include <ctime>     // for time()
+
+using namespace std;
+
+int main() {
+    // Seed the random number generator
+    srand(time(0));
+
+    int secretNumber = rand() % 100 + 1;  // random number between 1 and 100
+    int guess;
+
+    cout << "I have chosen a number between 1 and 100." << endl;
+    cout << "Try to guess it!" << endl;
+
+    // Keep asking until the user guesses correctly
+    while (true) {
+        cout << "Enter your guess: ";
+        cin >> guess;
+
+        if (guess > secretNumber) {
+            cout << "Too high! Try again." << endl;
+        } else if (guess < secretNumber) {
+            cout << "Too low! Try again." << endl;
+        } else {
+            cout << "Correct! You guessed the number!" << endl;
+            break;  // exit the loop when correct
+        }
+    }
+
+    return 0;
+}
